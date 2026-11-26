@@ -1,1 +1,60 @@
-<h1>hello</h1>
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Personal portfolio of a creative developer.">
+    <title>Player One | Portfolio</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+  </head>
+  <body>
+    <div class="page-shell">
+      <header class="site-header">
+        <a class="brand" href="index.html" aria-label="Player One home"><span class="brand-mark" aria-hidden="true">&gt;_</span><span>PLAYER ONE</span></a>
+        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-navigation"><span class="sr-only">Toggle navigation</span><span aria-hidden="true">MENU</span></button>
+        <nav class="site-nav" id="primary-navigation" aria-label="Primary navigation">
+          <a class="is-active" href="index.html" aria-current="page">Home</a><a href="about.html">About</a><a href="projects.html">Projects</a>
+        </nav>
+      </header>
+
+      <main>
+        <section class="hero section-grid" aria-labelledby="hero-title">
+          <div class="hero-copy">
+            <p class="eyebrow"><span aria-hidden="true">//</span> PORTFOLIO LOADED</p>
+            <h1 id="hero-title">Building digital<br><span>worlds with intent.</span></h1>
+            <p class="hero-text">Hi, I’m <strong>[Your Name]</strong> — a creative developer turning curious ideas into polished experiences.</p>
+            <div class="hero-actions"><a class="button button-primary" href="projects.html">View missions <span aria-hidden="true">→</span></a><a class="button button-ghost" href="about.html">About player</a></div>
+          </div>
+
+          <aside class="player-card" aria-label="Player profile preview">
+            <div class="card-topline"><span>PLAYER PROFILE</span><span class="status"><i aria-hidden="true"></i> ONLINE</span></div>
+            <img src="assets/placeholder-avatar.svg" alt="Abstract placeholder avatar">
+            <div class="player-details"><p class="player-name">[YOUR NAME]</p><p>Creative developer · Level 01</p></div>
+            <div class="meter-label"><span>CREATIVITY</span><span>92%</span></div>
+            <div class="meter" aria-label="Creativity: 92 percent"><span></span></div>
+            <div class="player-stats"><div><span>XP</span><strong>∞</strong></div><div><span>FOCUS</span><strong>HIGH</strong></div><div><span>MODE</span><strong>BUILD</strong></div></div>
+          </aside>
+        </section>
+
+        <section class="intro-section section-grid" aria-labelledby="now-title">
+          <div><p class="eyebrow"><span aria-hidden="true">//</span> CURRENT QUEST</p><h2 id="now-title">Creating thoughtful<br>things for the web.</h2></div>
+          <p class="section-copy">This is a home base for experiments, projects, and the ideas I’m currently levelling up. Explore the archive to see what’s in progress.</p>
+        </section>
+
+        <section class="quick-links" aria-label="Portfolio shortcuts">
+          <a class="quick-link" href="about.html"><span class="quick-link-number">01</span><span><strong>Know the player</strong><small>Background, skills &amp; stats</small></span><span class="arrow" aria-hidden="true">↗</span></a>
+          <a class="quick-link" href="projects.html"><span class="quick-link-number">02</span><span><strong>Browse the quests</strong><small>A selection of recent work</small></span><span class="arrow" aria-hidden="true">↗</span></a>
+        </section>
+      </main>
+
+      <footer class="site-footer">
+        <p>© <span data-current-year>2026</span> [Your Name]. Built for the next level.</p>
+        <a class="github-link" href="https://github.com/Bagiroff65/bagiroff65.github.io" target="_blank" rel="noopener noreferrer" aria-label="Visit this portfolio's GitHub repository"><img src="assets/github.svg" alt="" aria-hidden="true"><span>GITHUB</span></a>
+      </footer>
+    </div>
+    <script src="js/main.js"></script>
+  </body>
+</html>
