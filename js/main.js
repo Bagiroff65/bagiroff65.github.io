@@ -109,8 +109,29 @@ function setUpHeroTypewriter() {
     heroTitle.removeEventListener('click', finishTyping);
   };
 
+  // 8-bit beep for each typed character (safe — silently skipped if audio is blocked).
+  let audioCtx;
+  const beep = () => {
+    try {
+      if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = 'square';
+      osc.frequency.value = 600 + position * 20;
+      gain.gain.setValueAtTime(0.05, audioCtx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.05);
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      osc.start();
+      osc.stop(audioCtx.currentTime + 0.05);
+    } catch (e) {
+      // Audio blocked or unavailable — silently skip.
+    }
+  };
+
   const typeNextCharacter = () => {
     position += 1;
+    beep();
     typewriterOutput.textContent = fullText.slice(0, position);
 
     if (position >= fullText.length) finishTyping();
