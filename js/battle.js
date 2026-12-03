@@ -26,21 +26,9 @@ const battleMessages = {
   ]
 };
 
-// Rotating enemy encounters — one is chosen at random on page load.
-const battleEnemies = [
-  { name: 'Syntax Error', hp: 20 },
-  { name: 'Infinite Loop', hp: 50 },
-  { name: 'Merge Conflict', hp: 80 },
-  { name: 'Production Bug', hp: 100 }
-];
-
 function getRandomMessage(actionKey) {
   const pool = battleMessages[actionKey];
   return pool[Math.floor(Math.random() * pool.length)];
-}
-
-function getRandomEnemy() {
-  return battleEnemies[Math.floor(Math.random() * battleEnemies.length)];
 }
 
 const battleRoot = document.querySelector('[data-battle]');
@@ -49,55 +37,7 @@ if (battleRoot) {
   const battleDialogue = battleRoot.querySelector('[data-battle-dialogue]');
   const battleText = battleRoot.querySelector('[data-battle-text]');
   const battleActions = Array.from(battleRoot.querySelectorAll('[data-battle-action]'));
-  const battleState = {
-    actionIndex: 0,
-    isTyping: false,
-    message: '',
-    position: 0,
-    timer: null,
-    determination: 100,
-    fightCount: 0,
-    mercyCount: 0
-  };
-  const currentEnemy = getRandomEnemy();
-
-  // Inject an enemy indicator into the battle box.
-  const enemyIndicator = document.createElement('div');
-  enemyIndicator.className = 'battle-enemy';
-  enemyIndicator.textContent = `* A wild ${currentEnemy.name} appeared. (HP ${currentEnemy.hp})`;
-  enemyIndicator.style.fontFamily = 'var(--pixel)';
-  enemyIndicator.style.color = 'var(--red)';
-  enemyIndicator.style.fontSize = '.7rem';
-  enemyIndicator.style.marginBottom = '10px';
-  battleDialogue.parentNode.insertBefore(enemyIndicator, battleDialogue);
-
-  // Determination bar DOM refs.
-  const determinationFill = battleRoot.querySelector('.determination-fill');
-  const routeIndicator = battleRoot.querySelector('.route-indicator');
-
-  function updateDeterminationUI() {
-    if (!determinationFill || !routeIndicator) return;
-
-    const pct = Math.max(0, Math.min(100, battleState.determination));
-    determinationFill.style.width = `${pct}%`;
-    determinationFill.classList.remove('low', 'critical');
-
-    if (pct <= 30) {
-      determinationFill.classList.add('critical');
-    } else if (pct <= 60) {
-      determinationFill.classList.add('low');
-    }
-
-    routeIndicator.textContent = `ROUTE: ${getRoute()}`;
-  }
-
-  function getRoute() {
-    const { fightCount, mercyCount } = battleState;
-    if (fightCount > 0 && mercyCount === 0) return 'GENOCIDE';
-    if (mercyCount > fightCount * 2) return 'PACIFIST';
-    if (mercyCount > 0) return 'NEUTRAL (MERCY LEANING)';
-    return 'NEUTRAL';
-  }
+  const battleState = { actionIndex: 0, isTyping: false, message: '', position: 0, timer: null };
 
   // Shows the red heart beside the current keyboard or pointer choice.
   function setActiveAction(nextIndex) {
@@ -138,34 +78,8 @@ if (battleRoot) {
 
   // Selecting an action sends a random message from its dialogue pool.
   function selectAction(index) {
-    const actionKey = battleActions[index].dataset.battleAction;
-
     setActiveAction(index);
-
-    // Determination changes by action.
-    if (actionKey === 'fight') {
-      battleState.determination -= 10;
-      battleState.fightCount += 1;
-      // 40% chance to shake the battle box (a "miss" feel).
-      if (Math.random() < 0.4) {
-        battleRoot.classList.add('shake');
-        setTimeout(() => battleRoot.classList.remove('shake'), 400);
-      }
-    } else if (actionKey === 'item') {
-      battleState.determination = Math.min(100, battleState.determination + 5);
-      battleRoot.classList.add('battle-root-flash');
-      setTimeout(() => battleRoot.classList.remove('battle-root-flash'), 300);
-    } else if (actionKey === 'mercy') {
-      battleState.determination = Math.min(100, battleState.determination + 5);
-      battleState.mercyCount += 1;
-      battleRoot.classList.add('battle-root-flash');
-      setTimeout(() => battleRoot.classList.remove('battle-root-flash'), 300);
-    }
-
-    battleState.determination = Math.max(0, Math.min(100, battleState.determination));
-    updateDeterminationUI();
-
-    startTyping(getRandomMessage(actionKey));
+    startTyping(getRandomMessage(battleActions[index].dataset.battleAction));
   }
 
   // Arrow keys move the heart; Enter or Z confirms the highlighted action.
@@ -209,6 +123,5 @@ if (battleRoot) {
 
   battleDialogue.addEventListener('click', finishTyping);
   battleRoot.addEventListener('keydown', handleBattleKeys);
-  startTyping(`* A wild ${currentEnemy.name} appeared.`);
-  updateDeterminationUI();
+  startTyping(battleText.textContent);
 }
