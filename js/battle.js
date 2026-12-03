@@ -1,9 +1,9 @@
-// Placeholder dialogue for each action until real content is added.
+// Undertale-style battle dialogue for each action.
 const battleMessages = {
-  fight: '* TODO: FIGHT content',
-  act: '* TODO: ACT content',
-  item: '* TODO: ITEM content',
-  mercy: '* TODO: MERCY content'
+  fight: '* You challenged your code to a duel. It compiled without errors.',
+  act: '* You inspected the system. It seems friendly.',
+  item: '* You used an energy drink. Determination increased.',
+  mercy: '* You spared the bug. It quietly left the console.'
 };
 
 const battleRoot = document.querySelector('[data-battle]');

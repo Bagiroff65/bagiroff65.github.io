@@ -444,3 +444,71 @@ h2 span { color: var(--yellow); }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; transition: none !important; }
 }
+
+/* SOUL mode overrides — applied via inline styles on :root */
+.soul-selector {
+  margin-left: 16px;
+  padding: 6px 10px;
+  border: 2px solid var(--white);
+  color: var(--white);
+  background: var(--black);
+  font-family: var(--pixel);
+  font-size: .62rem;
+  cursor: pointer;
+}
+.soul-selector:focus-visible {
+  outline: 3px solid var(--yellow);
+  outline-offset: 4px;
+}
+
+/* Save-slot project card styles for projects.html */
+.save-slot {
+  border: var(--border);
+  background: var(--black);
+  display: grid;
+  gap: 14px;
+  padding: 18px;
+  min-height: 320px;
+}
+.save-slot-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-family: var(--pixel);
+  color: var(--yellow);
+  font-size: .7rem;
+}
+.save-slot-number { color: var(--red); }
+.save-slot-thumbnail {
+  display: grid;
+  place-items: center;
+  min-height: 180px;
+  border: 2px solid var(--white);
+  background: var(--black);
+}
+.save-slot-thumbnail::before {
+  color: var(--red);
+  content: "\\2665";
+  font-family: var(--pixel);
+  font-size: 2.2rem;
+}
+.save-slot h2 {
+  margin: 0;
+  font-size: clamp(1rem, 2.5vw, 1.4rem);
+}
+.save-slot p {
+  margin: 0;
+  color: var(--white);
+  font-size: 1.1rem;
+  line-height: 1.4;
+}
+.save-slot-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-family: var(--pixel);
+  font-size: .62rem;
+  color: var(--yellow);
+  margin-top: auto;
+}
+.save-slot-determined { color: var(--red); font-weight: 700; }

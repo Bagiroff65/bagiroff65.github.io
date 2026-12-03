@@ -17,6 +17,61 @@ document.querySelectorAll('[data-current-year]').forEach((year) => {
   year.textContent = new Date().getFullYear();
 });
 
+// SOUL mode color toggle — persists in localStorage.
+const soulThemes = {
+  red:   { '--black': '#000000', '--white': '#ffffff', '--yellow': '#ffff00', '--red': '#ff0000' },
+  blue:  { '--black': '#0a0a2e', '--white': '#a0c4ff', '--yellow': '#ffd700', '--red': '#ff4d4d' },
+  yellow:{ '--black': '#1a1a00', '--white': '#fff9c4', '--yellow': '#ffee58', '--red': '#ff6f00' },
+  cyan:  { '--black': '#001f1f', '--white': '#64ffda', '--yellow': '#b2ff59', '--red': '#ff6b6b' }
+};
+
+function applySoulTheme(themeName) {
+  const theme = soulThemes[themeName] || soulThemes.red;
+  const root = document.documentElement;
+  Object.entries(theme).forEach(([prop, value]) => {
+    root.style.setProperty(prop, value);
+  });
+  localStorage.setItem('soulTheme', themeName);
+}
+
+function initSoulTheme() {
+  const saved = localStorage.getItem('soulTheme') || 'red';
+  applySoulTheme(saved);
+  const selector = document.querySelector('.soul-selector');
+  if (selector) selector.value = saved;
+}
+
+function initSoulSelector() {
+  const selector = document.querySelector('.soul-selector');
+  if (!selector) return;
+  selector.addEventListener('change', (event) => {
+    applySoulTheme(event.target.value);
+  });
+}
+
+function initKonamiCode() {
+  const konami = ['ArrowUp', 'ArrowUp', 'ArrowDown', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'ArrowLeft', 'ArrowRight', 'b', 'a'];
+  let index = 0;
+
+  window.addEventListener('keydown', (event) => {
+    if (event.key === konami[index]) {
+      index += 1;
+      if (index === konami.length) {
+        index = 0;
+        const dialogue = document.querySelector('[data-battle-text]');
+        if (dialogue) {
+          dialogue.textContent = '* You feel determined.';
+          dialogue.style.color = '#ffff00';
+        } else {
+          alert('* You feel determined.');
+        }
+      }
+    } else {
+      index = 0;
+    }
+  });
+}
+
 function setUpHeroTypewriter() {
   const heroTitle = document.querySelector('#hero-title');
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -66,3 +121,6 @@ function setUpHeroTypewriter() {
 }
 
 setUpHeroTypewriter();
+initSoulTheme();
+initSoulSelector();
+initKonamiCode();
