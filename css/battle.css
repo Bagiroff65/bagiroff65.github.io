@@ -1,0 +1,87 @@
+/* Self-contained battle menu layout. */
+.battle-section {
+  margin-top: 32px;
+}
+
+.battle-box {
+  border: 4px solid var(--white);
+  padding: clamp(18px, 4vw, 32px);
+  background: var(--black);
+  font-family: var(--pixel);
+}
+
+/* Dialogue stays readable while the message is being typed. */
+.battle-dialogue {
+  min-height: 126px;
+  padding: 20px;
+  border: 3px solid var(--white);
+  color: var(--white);
+  background: var(--black);
+  cursor: pointer;
+}
+
+.battle-dialogue:focus-visible {
+  outline: 3px solid var(--yellow);
+  outline-offset: 4px;
+}
+
+.battle-dialogue p {
+  margin: 0;
+  color: var(--white);
+  font-family: var(--pixel);
+  font-size: clamp(.72rem, 2.1vw, 1rem);
+  line-height: 1.8;
+}
+
+/* Four original CSS-only action buttons and their heart cursor. */
+.battle-actions {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 20px;
+}
+
+.battle-action {
+  position: relative;
+  min-height: 58px;
+  padding: 12px 8px 12px 24px;
+  border: 3px solid #ff7f00;
+  color: var(--white);
+  background: var(--black);
+  font-family: var(--pixel);
+  font-size: clamp(.58rem, 1.4vw, .78rem);
+  line-height: 1.45;
+  cursor: pointer;
+}
+
+.battle-action::before {
+  position: absolute;
+  top: 50%;
+  left: 7px;
+  color: var(--red);
+  content: "\2665";
+  font-family: var(--pixel);
+  font-size: .7rem;
+  opacity: 0;
+  transform: translateY(-50%);
+}
+
+.battle-action.is-selected::before { opacity: 1; }
+
+.battle-action:hover,
+.battle-action:focus-visible {
+  border-color: var(--yellow);
+  color: var(--yellow);
+  outline: 0;
+}
+
+/* The action menu switches to two columns on narrow screens. */
+@media (max-width: 540px) {
+  .battle-actions { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .battle-action { min-height: 56px; font-size: .64rem; }
+}
+
+@media (max-width: 375px) {
+  .battle-box { padding: 14px; }
+  .battle-dialogue { padding: 16px; }
+}

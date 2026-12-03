@@ -9,6 +9,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/battle.css">
   </head>
   <body>
     <div class="page-shell">
@@ -43,10 +44,26 @@
             <article class="skill-card"><span>03</span><h3>Gaming</h3><p>I'm into gaming.</p></article>
           </div>
         </section>
+
+        <section class="battle-section" aria-labelledby="battle-title">
+          <h2 class="sr-only" id="battle-title">Interactive battle menu</h2>
+          <div class="battle-box" data-battle>
+            <div class="battle-dialogue" data-battle-dialogue tabindex="0" role="button" aria-label="Battle dialogue. Click or press Enter to show the full message.">
+              <p data-battle-text role="status" aria-live="polite" aria-atomic="true">* Choose an action.</p>
+            </div>
+            <div class="battle-actions" aria-label="Battle actions" role="group">
+              <button class="battle-action is-selected" type="button" data-battle-action="fight" aria-label="Choose FIGHT">FIGHT</button>
+              <button class="battle-action" type="button" data-battle-action="act" aria-label="Choose ACT">ACT</button>
+              <button class="battle-action" type="button" data-battle-action="item" aria-label="Choose ITEM">ITEM</button>
+              <button class="battle-action" type="button" data-battle-action="mercy" aria-label="Choose MERCY">MERCY</button>
+            </div>
+          </div>
+        </section>
       </main>
 
       <footer class="site-footer"><p>© <span data-current-year>2026</span> Vali Baghirov.</p><a class="github-link" href="https://github.com/Bagiroff65/bagiroff65.github.io" target="_blank" rel="noopener noreferrer" aria-label="Visit this portfolio's GitHub repository"><img src="assets/github.svg" alt="" aria-hidden="true"><span>GITHUB</span></a></footer>
     </div>
     <script src="js/main.js"></script>
+    <script src="js/battle.js"></script>
   </body>
 </html>
