@@ -332,6 +332,24 @@ h2 span { color: var(--yellow); }
 .skill-card h3 { margin-top: 34px; }
 .skill-card p { margin-bottom: 0; }
 
+/* Pixel-style indicators show the self-reported skill levels. */
+.skill-meter {
+  height: 14px;
+  margin: 18px 0;
+  border: 2px solid var(--white);
+  background: var(--black);
+}
+
+.skill-meter-fill {
+  display: block;
+  height: 100%;
+  background: var(--yellow);
+}
+
+.skill-meter-fill-high { width: 100%; }
+.skill-meter-fill-low-mid { width: 45%; }
+.skill-meter-fill-mid { width: 65%; }
+
 .projects-intro { margin-bottom: 32px; }
 .project-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px; padding: 22px; }
 .project-card { padding: 18px; }
