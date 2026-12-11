@@ -1,23 +1,29 @@
-// Portfolio dialogue content, kept together so it is easy to update later.
-const battlePanels = {
+// Original game-style dialogue, kept separate from the portfolio content.
+const battleMessages = {
   fight: [
-    '* Project 1: Logic Gates',
-    '* Project 2: Hour of Code',
-    '* Project 3: Robotics',
-    '* I will add video links and photos for each project later.'
+    '* You challenged your code to a duel. It compiled without errors.',
+    '* You attacked the bug. It dodged. Critical miss!',
+    '* Your function returned 0. The enemy is confused.',
+    '* Syntax error. Your attack backfired.'
   ],
   act: [
-    '* I am Vali Baghirov, an ADA CE (Computer Engineering) first-year student.',
-    '* I am interested in gaming and coding.',
-    '* I am also interested in physics, human biology, and psychology.',
-    '* I grew up in Zaqatala and attended Lyceum School.'
+    '* You inspected the system. It seems friendly.',
+    '* You checked the documentation. It was outdated.',
+    '* You ran a linter. 42 warnings found.',
+    '* You git-blamed the issue. It was you all along.'
   ],
   item: [
-    '* GAMING  [####] HIGH LEVEL',
-    '* CODING  [##--] LOW TO MID LEVEL',
-    '* CHESS   [###-] MID LEVEL'
+    '* You used an energy drink. Determination increased.',
+    '* You drank coffee. Jitters increased.',
+    '* You opened Stack Overflow. Tab count: 47.',
+    '* You rubber-ducked your code. The duck judged you.'
   ],
-  mercy: ['* More content will be added later.']
+  mercy: [
+    '* You spared the bug. It quietly left the console.',
+    '* You apologized to the compiler. It accepted.',
+    '* You commented out the problem. It is still there, but hidden.',
+    '* You pushed to main. Everyone panicked.'
+  ]
 };
 
 const battleRoot = document.querySelector('[data-battle]');
@@ -26,15 +32,7 @@ if (battleRoot) {
   const battleDialogue = battleRoot.querySelector('[data-battle-dialogue]');
   const battleText = battleRoot.querySelector('[data-battle-text]');
   const battleActions = Array.from(battleRoot.querySelectorAll('[data-battle-action]'));
-  const battleState = {
-    actionIndex: 0,
-    panelKey: null,
-    lineIndex: 0,
-    isTyping: false,
-    message: '',
-    position: 0,
-    timer: null
-  };
+  const battleState = { actionIndex: 0, isTyping: false, message: '', position: 0, timer: null };
 
   // Moves the red heart to the current keyboard or pointer choice.
   function setActiveAction(nextIndex) {
@@ -42,6 +40,12 @@ if (battleRoot) {
     battleActions.forEach((action, index) => {
       action.classList.toggle('is-selected', index === battleState.actionIndex);
     });
+  }
+
+  // Picks a different line each time an action is selected.
+  function getRandomMessage(actionKey) {
+    const messages = battleMessages[actionKey];
+    return messages[Math.floor(Math.random() * messages.length)];
   }
 
   // Shows an unfinished line immediately.
@@ -73,29 +77,14 @@ if (battleRoot) {
     battleState.timer = window.setInterval(typeNextCharacter, 30);
   }
 
-  // Chooses an action and begins its first dialogue line.
+  // Selects an action and shows one of its game-style messages.
   function selectAction(index) {
-    const panelKey = battleActions[index].dataset.battleAction;
-
     setActiveAction(index);
-    battleState.panelKey = panelKey;
-    battleState.lineIndex = 0;
-    startTyping(battlePanels[panelKey][battleState.lineIndex]);
+    const actionKey = battleActions[index].dataset.battleAction;
+    startTyping(getRandomMessage(actionKey));
   }
 
-  // Advances to the next line for the current action, when one exists.
-  function advanceDialogue() {
-    if (!battleState.panelKey) return false;
-
-    const lines = battlePanels[battleState.panelKey];
-    if (battleState.lineIndex >= lines.length - 1) return false;
-
-    battleState.lineIndex += 1;
-    startTyping(lines[battleState.lineIndex]);
-    return true;
-  }
-
-  // Handles keyboard navigation, selection, and dialogue progression.
+  // Handles keyboard navigation and action selection.
   function handleBattleKeys(event) {
     if (event.key === 'ArrowLeft' || event.key === 'ArrowUp') {
       event.preventDefault();
@@ -118,9 +107,6 @@ if (battleRoot) {
         finishTyping();
         return;
       }
-
-      const activeKey = battleActions[battleState.actionIndex].dataset.battleAction;
-      if (activeKey === battleState.panelKey && advanceDialogue()) return;
 
       selectAction(battleState.actionIndex);
       return;
@@ -145,15 +131,7 @@ if (battleRoot) {
     });
   });
 
-  battleDialogue.addEventListener('click', () => {
-    if (battleState.isTyping) {
-      finishTyping();
-      return;
-    }
-
-    advanceDialogue();
-  });
-
+  battleDialogue.addEventListener('click', finishTyping);
   battleRoot.addEventListener('keydown', handleBattleKeys);
   startTyping(battleText.textContent);
 }
