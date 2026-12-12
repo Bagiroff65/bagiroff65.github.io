@@ -368,6 +368,25 @@ h2 span { color: var(--yellow); }
 .project-card h2 a:hover, .project-card h2 a:focus-visible { color: var(--yellow); }
 .project-card p { margin-bottom: 0; }
 
+/* YouTube demo link styling under project cards. */
+.project-video {
+  margin-top: 10px;
+}
+.project-video a {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--yellow);
+  font-family: var(--pixel);
+  font-size: .62rem;
+  text-decoration: underline;
+}
+.project-video a:hover,
+.project-video a:focus-visible {
+  color: var(--white);
+  text-decoration: none;
+}
+
 .site-footer {
   display: flex;
   align-items: center;
