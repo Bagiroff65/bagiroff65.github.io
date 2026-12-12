@@ -255,18 +255,8 @@ h2 span { color: var(--yellow); }
 .card-topline { color: var(--yellow); font-size: .63rem; line-height: 1.7; }
 
 .player-card img,
-.portrait-frame img { display: block; }
+.portrait-frame img { display: block; max-width: 100%; height: auto; }
 
-.player-card::before {
-  display: grid;
-  min-height: 150px;
-  place-items: center;
-  border: 2px solid var(--white);
-  color: var(--red);
-  content: "\2665";
-  font-family: var(--pixel);
-  font-size: 2.2rem;
-}
 
 .player-details { padding-top: 18px; }
 .player-details p { margin-bottom: 8px; }
@@ -310,12 +300,6 @@ h2 span { color: var(--yellow); }
   place-items: center;
 }
 
-.portrait-frame::before {
-  color: var(--red);
-  content: "\2665";
-  font-family: var(--pixel);
-  font-size: 2.8rem;
-}
 
 .frame-caption { align-self: end; width: 100%; margin-top: 24px; color: var(--yellow); font-family: var(--pixel); font-size: .62rem; line-height: 1.7; }
 .about-copy { align-self: center; }
