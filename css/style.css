@@ -255,8 +255,7 @@ h2 span { color: var(--yellow); }
 .card-topline { color: var(--yellow); font-size: .63rem; line-height: 1.7; }
 
 .player-card img,
-.portrait-frame img,
-.project-image img { display: none; }
+.portrait-frame img { display: none; }
 
 .player-card::before {
   display: grid;
