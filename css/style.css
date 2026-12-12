@@ -362,7 +362,6 @@ h2 span { color: var(--yellow); }
   background: var(--black);
 }
 
-.project-image::before { color: var(--red); content: "\2665"; font-family: var(--pixel); font-size: 2.2rem; }
 .project-meta, .tag-list, .project-view, .meter, .meter-label, .player-stats, .status { display: none; }
 .project-card h2 { margin: 22px 0 12px; }
 .project-card h2 a:hover, .project-card h2 a:focus-visible { color: var(--yellow); }
